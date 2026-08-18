@@ -375,7 +375,7 @@ function checkCode() {
     const code = Array.from(boxes).map(b => b.value.trim()).join('');
     const msg = $('codeMessage');
 
-    if (code === '2008') {
+    if (code === '2009') {
         sfxWin();
         boxes.forEach(b => b.classList.add('correct'));
         msg.textContent = 'Correct! \uD83D\uDD13';
