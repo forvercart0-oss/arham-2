@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>AYESHA'S BIRTHDAY QUEST</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Music Toggle -->
+    <button id="musicBtn" class="music-btn" aria-label="Toggle Music" tabindex="0">
+        <span class="music-on">&#9835;</span>
+        <span class="music-off">&#9835;</span>
+    </button>
+
+    <!-- Background Effects Layer -->
+    <div id="bgEffects" class="bg-effects" aria-hidden="true"></div>
+
+    <!-- Progress Bar -->
+    <nav id="progressBar" class="progress-bar" aria-label="Quest progress">
+        <div class="progress-title">BIRTHDAY QUEST</div>
+        <div class="progress-steps">
+            <div class="progress-step active" data-step="intro">
+                <span class="step-dot"></span>
+                <span class="step-label">Intro</span>
+            </div>
+            <div class="progress-step" data-step="secretCode">
+                <span class="step-dot"></span>
+                <span class="step-label">Unlock</span>
+            </div>
+            <div class="progress-step" data-step="birthdayReveal">
+                <span class="step-dot"></span>
+                <span class="step-label">Birthday</span>
+            </div>
+            <div class="progress-step" data-step="candleGame">
+                <span class="step-dot"></span>
+                <span class="step-label">Candles</span>
+            </div>
+            <div class="progress-step" data-step="loveLetter">
+                <span class="step-dot"></span>
+                <span class="step-label">Letter</span>
+            </div>
+            <div class="progress-step" data-step="heartGame">
+                <span class="step-dot"></span>
+                <span class="step-label">Hearts</span>
+            </div>
+            <div class="progress-step" data-step="memoryGame">
+                <span class="step-dot"></span>
+                <span class="step-label">Memory</span>
+            </div>
+            <div class="progress-step" data-step="mysteryGifts">
+                <span class="step-dot"></span>
+                <span class="step-label">Gifts</span>
+            </div>
+            <div class="progress-step" data-step="finalQuestion">
+                <span class="step-dot"></span>
+                <span class="step-label">Final</span>
+            </div>
+            <div class="progress-step" data-step="grandCelebration">
+                <span class="step-dot"></span>
+                <span class="step-label">Finale</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== INTRO ==================== -->
+    <section id="intro" class="section active">
+        <div class="stars-bg" aria-hidden="true"></div>
+        <div class="intro-content">
+            <div id="glowingHeart" class="glowing-heart" tabindex="0" role="button" aria-label="Glowing heart - try clicking 5 times!">
+                <svg viewBox="0 0 100 100" class="heart-svg">
+                    <path d="M50 88 C25 65 5 50 5 28 C5 10 18 2 32 2 C40 2 48 8 50 15 C52 8 60 2 68 2 C82 2 95 10 95 28 C95 50 75 65 50 88Z" fill="currentColor"/>
+                </svg>
+                <div class="heart-glow"></div>
+            </div>
+            <p id="introText1" class="intro-text typewriter">Someone left a little surprise here...</p>
+            <p id="introText2" class="intro-text typewriter hidden">Is it for you? &#x1F608;</p>
+            <button id="introBtn" class="btn btn-primary hidden" onclick="handleIntro()">Find Out &#x2728;</button>
+            <div id="introWelcome" class="hidden">
+                <h1 class="welcome-name">Welcome, Ayesha &#x2764;&#xFE0F;</h1>
+                <p class="welcome-sub">Your birthday quest begins now...</p>
+                <button class="btn btn-primary" onclick="startQuest()">Let's Begin</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECRET CODE ==================== -->
+    <section id="secretCode" class="section">
+        <div class="section-inner">
+            <h2 class="section-title">First, prove this surprise is really yours &#x1F608;</h2>
+            <p class="section-text">There is a little secret code hidden in your birthday.</p>
+            <div class="code-hint">
+                <span class="hint-label">Hint:</span>
+                <span class="hint-text">Think about what makes it yours...</span>
+            </div>
+            <div class="code-inputs">
+                <input type="text" maxlength="1" class="code-box" data-index="0" inputmode="numeric" autocomplete="off" value="" aria-label="Code digit 1">
+                <input type="text" maxlength="1" class="code-box" data-index="1" inputmode="numeric" autocomplete="off" value="" aria-label="Code digit 2">
+                <input type="text" maxlength="1" class="code-box" data-index="2" inputmode="numeric" autocomplete="off" value="" aria-label="Code digit 3">
+                <input type="text" maxlength="1" class="code-box" data-index="3" inputmode="numeric" autocomplete="off" value="" aria-label="Code digit 4">
+            </div>
+            <p id="codeMessage" class="code-message"></p>
+            <button id="codeSubmit" class="btn btn-primary" onclick="checkCode()">Check &#x1F513;</button>
+        </div>
+    </section>
+
+    <!-- ==================== BIRTHDAY REVEAL ==================== -->
+    <section id="birthdayReveal" class="section">
+        <div class="reveal-container">
+            <div id="countdown" class="countdown">
+                <span class="count-num" id="count3">3</span>
+                <span class="count-num" id="count2">2</span>
+                <span class="count-num" id="count1">1</span>
+            </div>
+            <div id="revealContent" class="reveal-content hidden">
+                <h1 class="reveal-title">HAPPY BIRTHDAY</h1>
+                <h2 class="reveal-name">Ayesha &#x2764;&#xFE0F;</h2>
+                <p class="reveal-date">20 AUGUST</p>
+                <p class="reveal-age">17</p>
+                <div class="reveal-emojis">
+                    <span>&#127874;</span><span>&#127880;</span><span>&#127881;</span><span>&#127874;</span>
+                </div>
+                <button class="btn btn-primary" onclick="unlockCandles()">Make a Wish &#x1F382;</button>
+            </div>
+            <canvas id="fireworksCanvas" class="fireworks-canvas"></canvas>
+            <div id="confettiCanvas" class="confetti-container" aria-hidden="true"></div>
+        </div>
+    </section>
+
+    <!-- ==================== CANDLE GAME ==================== -->
+    <section id="candleGame" class="section">
+        <div class="section-inner">
+            <h2 class="section-title">Make a Wish &#x1F382;</h2>
+            <p class="section-text">Tap all the candles to blow them out.</p>
+            <div class="candle-counter">
+                <span>Candles left: </span><span id="candleCount">7</span>
+            </div>
+            <div class="cake-container">
+                <div class="cake">
+                    <div class="cake-top"></div>
+                    <div class="cake-middle"></div>
+                    <div class="cake-bottom"></div>
+                    <div id="candlesContainer" class="candles-container"></div>
+                </div>
+            </div>
+            <div id="candleMessage" class="game-message hidden">
+                <p>Wish locked in &#x2728;</p>
+                <p class="sub-message">I hope it comes true.</p>
+                <button class="btn btn-primary" onclick="unlockLetter()">Continue &#x1F48C;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== LOVE LETTER ==================== -->
+    <section id="loveLetter" class="section">
+        <div class="section-inner">
+            <h2 class="section-title">You have one letter waiting...</h2>
+            <div id="envelopeContainer" class="envelope-container">
+                <div class="envelope" onclick="openLetter()">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body">
+                        <div class="envelope-heart">&#x2764;&#xFE0F;</div>
+                    </div>
+                </div>
+                <button id="letterBtn" class="btn btn-primary" onclick="openLetter()">Open Letter &#x1F48C;</button>
+            </div>
+            <div id="letterContent" class="letter-container hidden">
+                <div class="letter">
+                    <div class="letter-paper">
+                        <p class="letter-greeting">Ayesha,</p>
+                        <div id="letterBody" class="letter-body"></div>
+                        <p class="letter-closing">Happy 17th Birthday, Ayesha &#x2764;&#xFE0F;</p>
+                        <p class="letter-signature">&#x2014; Arham</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="unlockHeartGame()">Next &#x1F3C8;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== HEART CATCHING GAME ==================== -->
+    <section id="heartGame" class="section">
+        <div class="section-inner">
+            <h2 class="section-title">Okay... enough reading &#x1F60F;</h2>
+            <p class="section-subtitle">Let's see how fast you are.</p>
+            <div class="game-hud">
+                <div class="hud-item">
+                    <span class="hud-label">Hearts</span>
+                    <span class="hud-value"><span id="heartScore">0</span> / 12</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">Time</span>
+                    <span class="hud-value" id="heartTimer">30</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">Combo</span>
+                    <span class="hud-value" id="heartCombo">0</span>
+                </div>
+            </div>
+            <div id="comboFeedback" class="combo-feedback hidden"></div>
+            <div id="heartArena" class="game-arena" role="application" aria-label="Catch hearts game area">
+                <div class="arena-deco" aria-hidden="true"></div>
+            </div>
+            <div id="heartGameMessage" class="game-message hidden"></div>
+            <button id="heartGameBtn" class="btn btn-primary hidden">Start &#x1F3AF;</button>
+        </div>
+    </section>
+
+    <!-- ==================== MEMORY GAME ==================== -->
+    <section id="memoryGame" class="section">
+        <div class="section-inner">
+            <h2 class="section-title">Memory Test &#x1F9E0;&#x1F497;</h2>
+            <div class="game-hud">
+                <div class="hud-item">
+                    <span class="hud-label">Moves</span>
+                    <span class="hud-value" id="memoryMoves">0</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">Time</span>
+                    <span class="hud-value" id="memoryTimer">60</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">Pairs</span>
+                    <span class="hud-value"><span id="memoryPairs">0</span> / 8</span>
+                </div>
+            </div>
+            <div id="memoryGrid" class="memory-grid" role="application" aria-label="Memory matching game"></div>
+            <div id="memoryMessage" class="game-message hidden"></div>
+            <button id="memoryBtn" class="btn btn-primary" onclick="initMemoryGame()">Start &#x1F9E0;</button>
+        </div>
+    </section>
+
+    <!-- ==================== MYSTERY GIFTS ==================== -->
+    <section id="mysteryGifts" class="section">
+        <div class="section-inner">
+            <h2 class="section-title">One last little surprise &#x1F381;</h2>
+            <p class="section-subtitle">Choose wisely...</p>
+            <div class="gifts-container">
+                <button class="gift-box" onclick="openGift(0, this)" aria-label="Gift box 1">
+                    <div class="gift-lid"><div class="gift-ribbon"></div></div>
+                    <div class="gift-body"><span class="gift-label">Open Me &#x1F381;</span></div>
+                </button>
+                <button class="gift-box" onclick="openGift(1, this)" aria-label="Gift box 2">
+                    <div class="gift-lid"><div class="gift-ribbon"></div></div>
+                    <div class="gift-body"><span class="gift-label">Maybe Me? &#x1F608;</span></div>
+                </button>
+                <button class="gift-box" onclick="openGift(2, this)" aria-label="Gift box 3">
+                    <div class="gift-lid"><div class="gift-ribbon"></div></div>
+                    <div class="gift-body"><span class="gift-label">Definitely Me &#x1F60F;</span></div>
+                </button>
+            </div>
+            <div id="giftMessage" class="game-message hidden"></div>
+            <button id="giftContinueBtn" class="btn btn-primary hidden" onclick="unlockFinalQuestion()">Open The Final Surprise &#x2728;</button>
+        </div>
+    </section>
+
+    <!-- ==================== FINAL QUESTION ==================== -->
+    <section id="finalQuestion" class="section">
+        <div class="section-inner final-question-section">
+            <div id="finalText1" class="final-text hidden">Before I show you the final surprise...</div>
+            <div id="finalText2" class="final-text final-name hidden">Ayesha...</div>
+            <div id="finalText3" class="final-text final-q hidden">Did you like my little birthday quest? &#x1F97A;&#x2764;&#xFE0F;</div>
+            <div id="finalButtons" class="final-buttons hidden">
+                <button class="btn btn-yes" id="yesBtn" onclick="handleYes()">YES &#x2764;&#xFE0F;</button>
+                <button class="btn btn-no" id="noBtn" onclick="handleNo()">NO &#x1F62D;</button>
+            </div>
+            <p id="noMessage" class="no-message hidden"></p>
+        </div>
+    </section>
+
+    <!-- ==================== GRAND CELEBRATION ==================== -->
+    <section id="grandCelebration" class="section">
+        <div class="celebration-particles" id="celebrationParticles" aria-hidden="true"></div>
+        <div class="section-inner">
+            <h2 class="celebration-title">I KNEW IT! &#x2764;&#xFE0F;</h2>
+            <p class="celebration-subtitle">Happy 17th Birthday, Ayesha! &#x1F382;&#x2728;</p>
+            <div class="final-card">
+                <h3 class="card-heading">To Ayesha &#x2764;&#xFE0F;</h3>
+                <p class="card-text">May this new chapter of your life be filled with beautiful moments, genuine smiles, exciting dreams and memories worth keeping forever.</p>
+                <p class="card-text">I hope today reminds you just how special your existence is and how many beautiful things are still waiting for you ahead.</p>
+                <p class="card-text">Happy 17th Birthday, Ayesha.</p>
+                <p class="card-text card-cta">Keep smiling. Keep shining. And never stop being you. &#x2728;</p>
+                <div class="card-closing">
+                    <p>With lots of good wishes,</p>
+                    <p class="card-signature">Arham &#x2764;&#xFE0F;</p>
+                </div>
+            </div>
+            <button class="btn btn-primary replay-btn" onclick="replayQuest()">Replay My Birthday Quest &#x1F504;</button>
+        </div>
+    </section>
+
+    <!-- ==================== SECRET MODE OVERLAY ==================== -->
+    <div id="secretOverlay" class="secret-overlay hidden">
+        <div class="secret-card">
+            <h3 class="secret-title">SECRET MODE &#x1F513;</h3>
+            <p class="secret-text">You found something that wasn't supposed to be found &#x1F608;&#x2764;&#xFE0F;</p>
+            <p class="secret-subtext">You're not just special, Ayesha. You're curious too. And that's what makes you wonderful.</p>
+            <p class="secret-subtext">Arham definitely put effort into this... &#x1F60F;&#x2764;&#xFE0F;</p>
+            <button class="btn btn-primary" onclick="closeSecretMode()">Got it &#x1F60D;</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
